@@ -1,0 +1,17 @@
+services:
+  gestor:
+    build: gerenciador-atualizacoes/ #caminho do arquivo dispositivo-iot
+    #durante o desenvolvimento
+    # mas é necessario executar na maquina local: ./gradlew installDist toda vez que fazer alguma alteração no código fonte
+    volumes:
+      - ./gerenciador-atualizacoes/app/build/install/app:/aplicacao
+  iot:
+    build: dispositivo-iot/ #caminho do arquivo dispositivo-iot
+    environment:
+      - VERSAO=$VERSAO
+    #durante o desenvolvimento
+    # mas é necessario executar na maquina local: ./gradlew installDist
+    volumes:
+      - ./dispositivo-iot/app/build/install/app:/aplicacao
+    deploy:
+      replicas: 3 #quantidade de conteiners iot (neste exemplo serão 3)

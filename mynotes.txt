@@ -1,0 +1,28 @@
+- Criar o arquivo compose.yaml
+
+- Dentro deve ter algo parecido como:
+    
+    services:
+
+    gestor: ...
+
+    iot: ...
+
+- Iniciar os conteiners da seguinte maneira:
+    docker compose up gestor
+    docker compose up iot 1.0
+    docker compose up iot 1.4
+    docker compose up iot 1.2
+
+- Como estão no mesmo compose, estão na mesma rede.
+
+- Dar permissão para o dev-gerenciador.sh: chmod +x dev-gerenciador.sh
+- Ao clonar o repositorio dar somente um: docker compose build
+
+- Mas é necessario executar na maquina local: ./gradlew installDist toda vez que fazer alguma alteração no código fonte.
+- Com isso não é preciso ficar dando docker build toda vez que fazer alguma alteração
+    cd gerenciador-atualizacoes
+        ./gradlew installDist
+    cd dispositivo-iot
+        ./gradlew installDist
+
