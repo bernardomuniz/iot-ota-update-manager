@@ -12,7 +12,7 @@ public class DispositivoIOT implements Runnable {
     public DispositivoIOT(InetAddress enderecoMulticast, int porta) {
         this.enderecoMulticast = enderecoMulticast;
         this.porta = porta;
-        this.versao = System.getenv("VERSAO ");
+        this.versao = System.getenv("VERSAO");
     }
 
     public static DispositivoIOT of(String endereco, int porta) {
@@ -32,12 +32,13 @@ public class DispositivoIOT implements Runnable {
 
             while (!Thread.currentThread().isInterrupted()) {
                 String dataHora = LocalDateTime.now().format(FORMATO);
-                byte[] buffer   = dataHora.getBytes(StandardCharsets.UTF_8);
+                String mensagemVersao = getVersao();
+                byte[] buffer   = mensagemVersao.getBytes(StandardCharsets.UTF_8);
 
                 var pacote = new DatagramPacket(buffer, buffer.length, enderecoMulticast, porta);
                 socket.send(pacote);
 
-                System.out.println(">>> " + "Versão de firmware: v" + this.versao + " |" + dataHora );
+                System.out.println(">>> [" + dataHora + "] Anunciando firmware: " + mensagemVersao);
 
                 Thread.sleep(INTERVALO);
             }
@@ -48,5 +49,12 @@ public class DispositivoIOT implements Runnable {
         } catch (IOException e) {
             LOG.log(System.Logger.Level.ERROR, "Erro no IOT: {0}", e.getMessage());
         }
+    }
+
+    public  void setVersao(String versao) {
+        this.versao = versao;
+    }
+    public String getVersao() {
+        return this.versao;
     }
 }

@@ -6,7 +6,13 @@ import java.time.LocalDateTime;
 public class DispositivoIoT {
     private String ip;
     private int porta;
-    private double versao;
+    private String versao;
+
+    public DispositivoIoT(String ip, int porta, String versao) {
+        this.ip = ip;
+        this.porta = porta;
+        this.versao = versao;
+    }
 
     public int getPorta() {
         return porta;
@@ -24,11 +30,11 @@ public class DispositivoIoT {
         this.ip = ip;
     }
 
-    public double getVersao() {
+    public String getVersao() {
         return versao;
     }
 
-    public void setVersao(double versao) {
+    public void setVersao(String versao) {
         this.versao = versao;
     }
 }

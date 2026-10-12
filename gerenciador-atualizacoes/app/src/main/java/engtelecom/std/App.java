@@ -3,18 +3,28 @@
  */
 package engtelecom.std;
 
-public class AppGestorMultcast {
+public class App {
+
+
  
-    public static void main(String[] args) {
-        GestorMulticast gestor = new GestorMulticast();
+    public static void main(String[] args) throws Exception {
         String opcao = "";
+
+      //Declarando Gestor Multicast
+        var config = switch (args.length) {
+            case 2 -> new String[]{args[0], args[1]};
+            default -> new String[]{"231.0.0.1", "1290"};
+        };
+
+        GestorMulticast gestorMulticast = new GestorMulticast(config[0], Integer.parseInt(config[1]));
+        Thread.ofVirtual().start(gestorMulticast);
 
         while (true){
             System.out.println("\n==========================================");
             System.out.println("     GERENCIADOR DE ATUALIZAÇÕES IoT      ");
             System.out.println("==========================================");
-            System.out.printf("Versão de Atualização Disponível: v%.1f\n", gestor.getVersion());
-            System.out.println("Quantidade de dispositivos ativos: " + gestor.getQuantidadeDispositivos());
+            System.out.printf("Versão de Atualização Disponível: v%.1f\n", gestorMulticast.getVersion());
+            System.out.println("Quantidade de dispositivos ativos: " + gestorMulticast.getQuantidadeDispositivos());
             System.out.println("--------------------------------------------------");
             System.out.println(
                     "[1] Listar dispositivos IoT ativos e versões\n" +
@@ -28,16 +38,18 @@ public class AppGestorMultcast {
 
             switch(opcao){
                 case "1":
+                    gestorMulticast.listarDispositivosAtivos();
                     break;
                 case "2":
-                    gestor.updateVersion();
+                    gestorMulticast.updateVersion();
                     System.out.println("\n[+] Versão de software atualizada com sucesso!");
-                    System.out.printf("Nova versão disponível no gestor: %.1f\n", gestor.getVersion());
+                    System.out.printf("Nova versão disponível no gestor: %.1f\n", gestorMulticast.getVersion());
                     break;
                 case "3":
                     break;
                 case "4":
                     System.out.println("Encerrando o gerenciador de atualizações...");
+                    System.exit(0);
                     break;
                 default:
                     System.out.println("Opção inválida!");

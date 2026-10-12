@@ -1,12 +1,20 @@
 package engtelecom.std;
 import module java.base;
 
-public class GestorMulticast {
-    private static final System.Logger LOG         = System.getLogger(GestorMulticast.class.getName());
-    private static final int           BUFFER_SIZE = 256;
-    private static final int           TOTAL_MSGS  = 5;
+public class GestorMulticast implements Runnable {
+    private static final System.Logger LOG = System.getLogger(GestorMulticast.class.getName());
+    private static final int BUFFER_SIZE = 256;
+
+    private final String enderecoIP;
+    private final int porta;
+
     private double version = 1.0;
-    private HashMap<String, DispositivoIoT> dispositivosativos = new HashMap<>();
+    private final Map<String, DispositivoIoT> dispositivosAtivos = new ConcurrentHashMap<>();
+
+    public GestorMulticast(String enderecoIP, int porta) {
+        this.enderecoIP = enderecoIP;
+        this.porta = porta;
+    }
 
     private static List<InetAddress> obterInterfacesIPv4() {
         try {
@@ -14,7 +22,6 @@ public class GestorMulticast {
                     .flatMap(ni -> ni.inetAddresses())
                     .filter(ip -> !ip.isLoopbackAddress())
                     .filter(ip -> !(ip instanceof Inet6Address))
-                    .peek(ip -> LOG.log(System.Logger.Level.INFO, "Interface: {0}", ip.getHostAddress()))
                     .toList();
         } catch (SocketException e) {
             LOG.log(System.Logger.Level.ERROR, "Erro ao listar interfaces: {0}", e.getMessage());
@@ -22,23 +29,18 @@ public class GestorMulticast {
         }
     }
 
-    public void iniciar(String[] config) {
-        System.out.printf("""
-                Servidor Multicast
-                Grupo : %s
-                Porta : %d
-                %n""", config[0], Integer.parseInt(config[1]));
 
+    public void run() {
         var interfaces = obterInterfacesIPv4();
         if (interfaces.isEmpty()) {
             LOG.log(System.Logger.Level.WARNING, "Nenhuma interface IPv4 encontrada.");
             return;
         }
 
-        try (var socket = new MulticastSocket(Integer.parseInt(config[1]))) {
+        try (var socket = new MulticastSocket(porta)) {
 
-            var enderecoMulticast = InetAddress.getByName(config[0]);
-            var grupo             = new InetSocketAddress(enderecoMulticast, Integer.parseInt(config[1]));
+            var enderecoMulticast = InetAddress.getByName(enderecoIP);
+            var grupo = new InetSocketAddress(enderecoMulticast, porta);
 
             // Entra no grupo em todas as interfaces IPv4 disponíveis
             for (var inetAddress : interfaces) {
@@ -46,16 +48,18 @@ public class GestorMulticast {
             }
 
             var buffer = new byte[BUFFER_SIZE];
-            var pacote = new DatagramPacket(buffer, buffer.length);
 
-            for (int i = 0; i < TOTAL_MSGS; i++) {
+
+            while (!Thread.currentThread().isInterrupted()){
+                var pacote = new DatagramPacket(buffer, buffer.length);
                 socket.receive(pacote);
 
-                String mensagem = new String(pacote.getData(), 0, pacote.getLength(), StandardCharsets.UTF_8)
-                        .strip();
+                String ipOrigem = pacote.getAddress().getHostAddress();
+                int portaOrigem = pacote.getPort();
+                String versaoRecebida = new String(pacote.getData(), 0 , pacote.getLength(), StandardCharsets.UTF_8).strip();
 
-                System.out.printf("[%d/%d] %s → %s%n", i + 1, TOTAL_MSGS,
-                        pacote.getAddress().getHostAddress(), mensagem);
+                DispositivoIoT dispositivo = new DispositivoIoT(ipOrigem, portaOrigem, versaoRecebida);
+                dispositivosAtivos.put(ipOrigem, dispositivo); //Mapeia IP -> Dispositivo
             }
 
             // Sai do grupo em todas as interfaces
@@ -68,12 +72,11 @@ public class GestorMulticast {
         }
     }
 
-    public static void main(String[] args) {
-        var config = switch (args.length) {
-            case 2 -> new String[]{args[0], args[1]};
-            default -> new String[]{"231.0.0.1", "1290"};
-        };
-        new GestorMulticast().iniciar(config);
+    public void listarDispositivosAtivos() {
+        for(String key : dispositivosAtivos.keySet()) {
+            System.out.println("Dispositivo [" + key + ":" + dispositivosAtivos.get(key).getPorta() + "] -> Versão atual: v" + dispositivosAtivos.get(key).getVersao());
+        }
+        System.out.println("Total dispositivos ativos: " + dispositivosAtivos.size());
     }
 
     public void updateVersion(){
@@ -85,6 +88,6 @@ public class GestorMulticast {
     }
 
     public int getQuantidadeDispositivos() {
-        return dispositivosativos.size();
+        return dispositivosAtivos.size();
     }
 }

@@ -3,9 +3,9 @@
  */
 package engtelecom.std;
 
-public class AppDispositivoIOT {
+public class App {
 
-    private static final System.Logger LOG = System.getLogger(AppDispositivoIOT.class.getName());
+    private static final System.Logger LOG = System.getLogger(App.class.getName());
 
     public static void main(String[] args){
         var config = switch (args.length) {
@@ -23,6 +23,7 @@ public class AppDispositivoIOT {
                     .name("servidor-multicast")
                     .start(dispositivoIOT)
                     .join();
+
 
         } catch (IllegalArgumentException e) {
             LOG.log(System.Logger.Level.ERROR, "Configuração inválida: {0}", e.getMessage());
