@@ -1,0 +1,52 @@
+package engtelecom.std;
+import module java.base;
+
+public class DispositivoIOT implements Runnable {
+    private final InetAddress enderecoMulticast;
+    private final int porta;
+    private static final Duration INTERVALO = Duration.ofSeconds(10);
+    private static final System.Logger LOG  = System.getLogger(DispositivoIOT.class.getName());
+    private static final DateTimeFormatter FORMATO  = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+    private String versao;
+
+    public DispositivoIOT(InetAddress enderecoMulticast, int porta) {
+        this.enderecoMulticast = enderecoMulticast;
+        this.porta = porta;
+        this.versao = System.getenv("VERSAO ");
+    }
+
+    public static DispositivoIOT of(String endereco, int porta) {
+        try {
+            return new DispositivoIOT(InetAddress.getByName(endereco), porta);
+        } catch (UnknownHostException e) {
+            throw new IllegalArgumentException("Endereço multicast inválido: " + endereco, e);
+        }
+    }
+
+    @Override
+    public void run() {
+        LOG.log(System.Logger.Level.INFO, "DispositivoIOT iniciado -> {0}:{1}",
+                enderecoMulticast.getHostAddress(), porta);
+
+        try (var socket = new DatagramSocket()) {
+
+            while (!Thread.currentThread().isInterrupted()) {
+                String dataHora = LocalDateTime.now().format(FORMATO);
+                byte[] buffer   = dataHora.getBytes(StandardCharsets.UTF_8);
+
+                var pacote = new DatagramPacket(buffer, buffer.length, enderecoMulticast, porta);
+                socket.send(pacote);
+
+                System.out.println(">>> " + "Versão de firmware: v" + this.versao + " |" + dataHora );
+
+                Thread.sleep(INTERVALO);
+            }
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            LOG.log(System.Logger.Level.INFO, "Dispositivo IOT interrompido.");
+        } catch (IOException e) {
+            LOG.log(System.Logger.Level.ERROR, "Erro no IOT: {0}", e.getMessage());
+        }
+    }
+}
