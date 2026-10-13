@@ -1,23 +1,22 @@
 //gestor-de-atualizações
 package engtelecom.std;
-import module java.base;
+import module java.base
+import java.util.Map;
 
 public class ClienteDeAtualizacaoTCP {
 
     private static final System.Logger LOG = System.getLogger(ClienteDeAtualizacaoTCP.class.getName());
-
-    private  String enderecoServidor;
-    private  int porta;
-    private double versao = 1.0;
-    //private final ClienteMulticast clienteMulticast;
+    private final ClienteMulticast clienteMulticast;
+    private final int porta = 1234;
 
 
-    public ClienteDeAtualizacaoTCP(String enderecoServidor, int porta) {
+    public ClienteDeAtualizacaoTCP(String enderecoServidor, ClienteMulticast clienteMulticast) {
         this.enderecoServidor = enderecoServidor;
-        this.porta = porta;
+        this.clienteMulticast = clienteMulticast;
+
     }
 
-    public void comunicacao() {
+    public void conexaoTCP(String enderecoServidor) {
         String versaoDeFirmwareIOT = "";
 
         try (
@@ -27,7 +26,7 @@ public class ClienteDeAtualizacaoTCP {
                 var writer = new BufferedWriter(
                         new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8))) {
 
-            System.out.println(String.format("[+] Conectando em [%s:%d]... Sucesso! Enviando a nova versão: v%.1f", enderecoServidor, porta, versao));
+            System.out.println(String.format("[+] Conectando em [%s:%d]... Sucesso! Enviando a nova versão: v%.1f", enderecoServidor, porta, clienteMulticast.getVersion()));
 
             //Lendo a resposta do servidor da versão de firmware
             versaoDeFirmwareIOT = reader.readLine();
@@ -40,12 +39,25 @@ public class ClienteDeAtualizacaoTCP {
                 System.out.println(String.format("  -> Dispositivo [%s:%d] já está na última versão de atualização: v%.1f", enderecoServidor, porta, versao));
             }
 
+            //fecha a conexão TCP
             writer.newLine();
             writer.flush();
+
+
 
         } catch (Exception e) {
             System.out.println(String.format("[!] Conectando em [%s:%d]... ERRO: " + e.getMessage(), enderecoServidor, porta, versao));
             //tratar aqui se caso a conexão for recusada
         }
     }
+
+    public void realizarAtualizacao(){
+        Map <String, DispositivoIOTModelo> listaDeClientesIOT = clienteMulticast.getDispositivosAtivos();
+        //Para cada dispositivo abre uma conexão TCP
+        for(String key : listaDeClientesIOT.keySet()) {
+            conexaoTCP(listaDeClientesIOT.get(key));
+        }
+
+    }
+
 }

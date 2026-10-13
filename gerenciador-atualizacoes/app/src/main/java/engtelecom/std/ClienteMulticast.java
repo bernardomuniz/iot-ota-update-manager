@@ -1,5 +1,6 @@
 package engtelecom.std;
-import module java.base;
+import module java.base
+import java.util.Map;
 
 public class ClienteMulticast implements Runnable {
     private static final System.Logger LOG = System.getLogger(ClienteMulticast.class.getName());
@@ -89,5 +90,9 @@ public class ClienteMulticast implements Runnable {
 
     public int getQuantidadeDispositivos() {
         return dispositivosAtivos.size();
+    }
+
+    public Map<String, DispositivoIOTModelo> getDispositivosAtivos(){
+        return dispositivosAtivos;
     }
 }
