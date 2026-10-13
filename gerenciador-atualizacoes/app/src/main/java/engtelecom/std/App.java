@@ -16,7 +16,7 @@ public class App {
             default -> new String[]{"231.0.0.1", "1290"};
         };
 
-        GestorMulticast gestorMulticast = new GestorMulticast(config[0], Integer.parseInt(config[1]));
+        ClienteMulticast gestorMulticast = new ClienteMulticast(config[0], Integer.parseInt(config[1]));
         Thread.ofVirtual().start(gestorMulticast);
 
         while (true){

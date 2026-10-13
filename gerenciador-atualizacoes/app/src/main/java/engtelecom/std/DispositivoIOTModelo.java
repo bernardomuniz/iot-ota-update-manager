@@ -1,14 +1,11 @@
 package engtelecom.std;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-
-public class DispositivoIoT {
+public class DispositivoIOTModelo {
     private String ip;
     private int porta;
     private String versao;
 
-    public DispositivoIoT(String ip, int porta, String versao) {
+    public DispositivoIOTModelo(String ip, int porta, String versao) {
         this.ip = ip;
         this.porta = porta;
         this.versao = versao;

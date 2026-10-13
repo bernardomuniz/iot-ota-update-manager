@@ -3,32 +3,34 @@
  */
 package engtelecom.std;
 
+import java.net.ServerSocket;
+import java.net.Socket;
+
 public class App {
 
     private static final System.Logger LOG = System.getLogger(App.class.getName());
 
-    public static void main(String[] args){
-        var config = switch (args.length) {
-            case 2  -> new String[]{ args[0], args[1] };
-            default -> new String[]{ "231.0.0.1", "1290" };
-        };
+    public static void main(){
+        String enderecoMulticast = "231.0.0.1";
+        int portaMulticast = 1290;
+        int portaTCP = 1234;
 
-        String endereco = config[0];
-        int    porta    = Integer.parseInt(config[1]);
-
+        //Servidor Multicast
         try {
-            var dispositivoIOT= DispositivoIOT.of(endereco, porta);
+            ServidorMulticast dispositivoIOT = ServidorMulticast.of(enderecoMulticast, portaMulticast);
 
-            Thread.ofVirtual()
-                    .name("servidor-multicast")
-                    .start(dispositivoIOT)
-                    .join();
+            Thread.ofVirtual().
+                    name("servidor-multicast").
+                    start(dispositivoIOT);
 
+            System.out.println("\n\u2591\u2592\u2592 Iniciando o servidor TCP \u2592\u2592\u2591\n");
+
+            Thread.ofVirtual().
+                    name("servidor-tcp").
+                    start(new ServidorDeAtualizacaoTCP(portaTCP, dispositivoIOT));
 
         } catch (IllegalArgumentException e) {
             LOG.log(System.Logger.Level.ERROR, "Configuração inválida: {0}", e.getMessage());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
         }
     }
 }

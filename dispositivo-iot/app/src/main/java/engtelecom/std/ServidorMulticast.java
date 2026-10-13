@@ -1,23 +1,24 @@
 package engtelecom.std;
 import module java.base;
 
-public class DispositivoIOT implements Runnable {
+public class ServidorMulticast implements Runnable {
+    private static final Duration INTERVALO = Duration.ofSeconds(10);
+    private static final System.Logger LOG  = System.getLogger(ServidorMulticast.class.getName());
+    private static final DateTimeFormatter FORMATO  = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
     private final InetAddress enderecoMulticast;
     private final int porta;
-    private static final Duration INTERVALO = Duration.ofSeconds(10);
-    private static final System.Logger LOG  = System.getLogger(DispositivoIOT.class.getName());
-    private static final DateTimeFormatter FORMATO  = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
     private String versao;
 
-    public DispositivoIOT(InetAddress enderecoMulticast, int porta) {
+    public ServidorMulticast(InetAddress enderecoMulticast, int porta) {
         this.enderecoMulticast = enderecoMulticast;
         this.porta = porta;
         this.versao = System.getenv("VERSAO");
     }
 
-    public static DispositivoIOT of(String endereco, int porta) {
+    public static ServidorMulticast of(String endereco, int porta) {
         try {
-            return new DispositivoIOT(InetAddress.getByName(endereco), porta);
+            return new ServidorMulticast(InetAddress.getByName(endereco), porta);
         } catch (UnknownHostException e) {
             throw new IllegalArgumentException("Endereço multicast inválido: " + endereco, e);
         }

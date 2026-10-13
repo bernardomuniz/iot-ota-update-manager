@@ -1,17 +1,17 @@
 package engtelecom.std;
 import module java.base;
 
-public class GestorMulticast implements Runnable {
-    private static final System.Logger LOG = System.getLogger(GestorMulticast.class.getName());
+public class ClienteMulticast implements Runnable {
+    private static final System.Logger LOG = System.getLogger(ClienteMulticast.class.getName());
     private static final int BUFFER_SIZE = 256;
 
     private final String enderecoIP;
     private final int porta;
 
     private double version = 1.0;
-    private final Map<String, DispositivoIoT> dispositivosAtivos = new ConcurrentHashMap<>();
+    private final Map<String, DispositivoIOTModelo> dispositivosAtivos = new ConcurrentHashMap<>();
 
-    public GestorMulticast(String enderecoIP, int porta) {
+    public ClienteMulticast(String enderecoIP, int porta) {
         this.enderecoIP = enderecoIP;
         this.porta = porta;
     }
@@ -58,7 +58,7 @@ public class GestorMulticast implements Runnable {
                 int portaOrigem = pacote.getPort();
                 String versaoRecebida = new String(pacote.getData(), 0 , pacote.getLength(), StandardCharsets.UTF_8).strip();
 
-                DispositivoIoT dispositivo = new DispositivoIoT(ipOrigem, portaOrigem, versaoRecebida);
+                DispositivoIOTModelo dispositivo = new DispositivoIOTModelo(ipOrigem, portaOrigem, versaoRecebida);
                 dispositivosAtivos.put(ipOrigem, dispositivo); //Mapeia IP -> Dispositivo
             }
 
