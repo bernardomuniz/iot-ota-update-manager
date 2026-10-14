@@ -20,17 +20,19 @@ public class App {
             ServidorMulticast dispositivoIOT = ServidorMulticast.of(enderecoMulticast, portaMulticast);
 
             Thread.ofVirtual().
-                    name("servidor-multicast").
-                    start(dispositivoIOT);
-
-            System.out.println("\n\u2591\u2592\u2592 Iniciando o servidor TCP \u2592\u2592\u2591\n");
-
-            Thread.ofVirtual().
                     name("servidor-tcp").
                     start(new ServidorDeAtualizacaoTCP(portaTCP, dispositivoIOT));
 
+            Thread.ofVirtual().
+                    name("servidor-multicast").
+                    start(dispositivoIOT).join();
+
+
+
         } catch (IllegalArgumentException e) {
             LOG.log(System.Logger.Level.ERROR, "Configuração inválida: {0}", e.getMessage());
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
     }
 }

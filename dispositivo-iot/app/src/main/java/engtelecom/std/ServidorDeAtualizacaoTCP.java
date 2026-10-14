@@ -17,8 +17,9 @@ public class ServidorDeAtualizacaoTCP implements Runnable {
     public void run() {
         try (ServerSocket serverSocket = new ServerSocket(porta)) {
 
-            IO.println(String.format("Servidor aguardando conexões em %s:%d", serverSocket.getInetAddress(), porta));
-            IO.println("Pressione CTRL+C para encerrar o processo do servidor TCP\n");
+            String ipLocal = InetAddress.getLocalHost().getHostAddress();
+            System.out.println("\u2591\u2592\u2592 Iniciando o servidor TCP \u2592\u2592\u2591");
+            IO.println(String.format("Servidor aguardando conexões em %s:%d", ipLocal, porta));
 
             while (!Thread.currentThread().isInterrupted()) {
                 // accept() bloqueia a thread principal até que um cliente se conecte
@@ -51,11 +52,13 @@ public class ServidorDeAtualizacaoTCP implements Runnable {
             novaVersaoDeFirmare = reader.readLine();
             //Atualiza a versão
             dispositivoIOT.setVersao(novaVersaoDeFirmare);
-            writer.write("Dispositivo IOT atualizado com sucesso!\n");
 
             //Encerra a conexão TCP
             writer.newLine();
             writer.flush();
+            writer.close();
+            reader.close();
+            clienteSocket.close();
 
         } catch (IOException e) {
             String msg;

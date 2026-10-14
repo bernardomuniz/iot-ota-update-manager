@@ -1,23 +1,20 @@
 //gestor-de-atualizações
 package engtelecom.std;
-import module java.base
+import module java.base;
 import java.util.Map;
 
 public class ClienteDeAtualizacaoTCP {
 
-    private static final System.Logger LOG = System.getLogger(ClienteDeAtualizacaoTCP.class.getName());
     private final ClienteMulticast clienteMulticast;
     private final int porta = 1234;
 
-
-    public ClienteDeAtualizacaoTCP(String enderecoServidor, ClienteMulticast clienteMulticast) {
-        this.enderecoServidor = enderecoServidor;
+    public ClienteDeAtualizacaoTCP(ClienteMulticast clienteMulticast) {
         this.clienteMulticast = clienteMulticast;
-
     }
 
-    public void conexaoTCP(String enderecoServidor) {
-        String versaoDeFirmwareIOT = "";
+    public boolean realizarConexaoTCP(String enderecoServidor) {
+        String respostaServidor = "";
+        double versaoDeFirmware = clienteMulticast.getVersion();
 
         try (
                 var socket = new Socket(enderecoServidor, porta);
@@ -26,36 +23,42 @@ public class ClienteDeAtualizacaoTCP {
                 var writer = new BufferedWriter(
                         new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8))) {
 
-            System.out.println(String.format("[+] Conectando em [%s:%d]... Sucesso! Enviando a nova versão: v%.1f", enderecoServidor, porta, clienteMulticast.getVersion()));
+            System.out.println(String.format("[+] Conectando em [%s:%d]... Sucesso! Enviando a nova versão: v%.1f", enderecoServidor, porta, versaoDeFirmware));
 
             //Lendo a resposta do servidor da versão de firmware
-            versaoDeFirmwareIOT = reader.readLine();
+            respostaServidor = reader.readLine();
 
             //se a versão de firmware do iot for menor do que a versao do gestor, ele atualiza
-            if (Double.parseDouble(versaoDeFirmwareIOT) < versao) {
-                writer.write(String.valueOf(versao));
+            if (Double.parseDouble(respostaServidor) < versaoDeFirmware) {
+                writer.write(String.valueOf(versaoDeFirmware));
             }else{
                 //se a versão de firmware do iot for igual a versao do gestor, ele não faz nada e só comunica ao usuário
-                System.out.println(String.format("  -> Dispositivo [%s:%d] já está na última versão de atualização: v%.1f", enderecoServidor, porta, versao));
+                System.out.println(String.format("  -> Dispositivo [%s:%d] já está na última versão de atualização: v%.1f", enderecoServidor, porta, versaoDeFirmware));
             }
 
             //fecha a conexão TCP
             writer.newLine();
             writer.flush();
 
-
-
+            return true;
         } catch (Exception e) {
-            System.out.println(String.format("[!] Conectando em [%s:%d]... ERRO: " + e.getMessage(), enderecoServidor, porta, versao));
-            //tratar aqui se caso a conexão for recusada
+            System.out.println(String.format("[!] Conectando em [%s:%d]... ERRO: " + e.getMessage(), enderecoServidor, porta, versaoDeFirmware));
+            clienteMulticast.getDispositivosAtivos().remove(enderecoServidor);
+            System.out.println(String.format("  -> Dispositivo IOT [%s:%d] removido da lista de aparelhos ativos...", enderecoServidor, porta, versaoDeFirmware));
+
+            return false;
         }
     }
 
     public void realizarAtualizacao(){
         Map <String, DispositivoIOTModelo> listaDeClientesIOT = clienteMulticast.getDispositivosAtivos();
         //Para cada dispositivo abre uma conexão TCP
-        for(String key : listaDeClientesIOT.keySet()) {
-            conexaoTCP(listaDeClientesIOT.get(key));
+
+        for (String key : listaDeClientesIOT.keySet()) {
+            String enderecoServidor = String.valueOf(listaDeClientesIOT.get(key).getIp());
+            if (realizarConexaoTCP(enderecoServidor)) {
+                System.out.println(String.format("  ->Dispositivo [%s:%d] atualizado com sucesso!", enderecoServidor, porta));
+            }
         }
 
     }

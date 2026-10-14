@@ -19,6 +19,8 @@ public class App {
         ClienteMulticast gestorMulticast = new ClienteMulticast(config[0], Integer.parseInt(config[1]));
         Thread.ofVirtual().start(gestorMulticast);
 
+        ClienteDeAtualizacaoTCP clienteDeAtualizacaoTCP = new ClienteDeAtualizacaoTCP(gestorMulticast);
+
         while (true){
             System.out.println("\n==========================================");
             System.out.println("     GERENCIADOR DE ATUALIZAÇÕES IoT      ");
@@ -46,6 +48,7 @@ public class App {
                     System.out.printf("Nova versão disponível no gestor: %.1f\n", gestorMulticast.getVersion());
                     break;
                 case "3":
+                    clienteDeAtualizacaoTCP.realizarAtualizacao();
                     break;
                 case "4":
                     System.out.println("Encerrando o gerenciador de atualizações...");
