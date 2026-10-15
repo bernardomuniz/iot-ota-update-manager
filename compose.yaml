@@ -13,5 +13,6 @@ services:
     # mas é necessario executar na maquina local: ./gradlew installDist
     volumes:
       - ./dispositivo-iot/app/build/install/app:/aplicacao
-    deploy:
-      replicas: 3 #quantidade de conteiners iot (neste exemplo serão 3)
+#    deploy:
+#      replicas: 3 #quantidade de conteiners iot (neste exemplo serão 3)
+#export VERSAO=1.0; docker compose up iot
