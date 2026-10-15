@@ -108,3 +108,4 @@ Para realizar uma atualização de firmware nos dispositivos IOT, basta selecion
 - Caso algum contêiner IOT esteja inativo durante a tentativa de atualização, ele é removido da lista de dispotivos ativos.
 
 
+
