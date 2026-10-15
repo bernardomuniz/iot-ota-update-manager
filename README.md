@@ -1,41 +1,58 @@
-# Lista1-STD
+# Lista de Exercícios 01 - Sistemas Distribúidos
+Nome: Bernardo Souza Muniz 
+**Disciplina:** Sistemas Distribuídos (STD29006)
+
+**Curso:** Engenharia de Telecomunicações - IFSC SJE
+
+**Professor:** Emerson Ribeiro de Mello
+
+### Sobre:
 Este repositório é dedicado para a resolução da lista de exercícios 1 da disciplina de Sistemas Distribuídos.
 
-1. Clonar o Repositório
+Para clonar o repositório para sua máquina local usando o Git, basta executar o seguinte comando em seu terminal:
 
-git clone <URL_DO_SEU_REPOSITORIO>
+```
+git clone https://github.com/bernardomuniz/Lista1-STD
 cd Lista1-STD
+```
 
+### Arquitetura da Solução
 
-2. Compilar os Projetos Java
+**Dispositivo IoT:** Envia periodicamente (a cada 10 segundos) uma mensagem UDP de *multicast* para o endereço `231.0.0.1:1290` informando sua versão atual do software. Possui um servidor TCP escutando na porta `1234/TCP` para receber novas versões de software.
 
-Execute a compilação do Gradle para gerar as distribuições executáveis em ambos os projetos:
+**Gerenciador de Atualizações (Gestor):** Monitora as mensagens multicast UDP para manter uma lista de dispositivos ativos. Fornece uma Interface de Linha de Comando (CLI) para interagir com o usuário, permitindo listar dispositivos, incrementar versões e disparar atualizações via TCP.
 
-# Compilar o Dispositivo IoT
+### Como executar o projeto:
+Siga o passo a passo listado a baixo para iniciar o cenário de testes:
+1. Compilar o projeto em Java e Docker:
+
+```
+docker build
+```
+
+2. Compilar o Dispositivo IoT
+
+```
 cd dispositivo-iot && ./gradlew installDist && cd ..
+```
 
-# Compilar o Gerenciador de Atualizações
+3. Compilar o Gerenciador de Atualizações
+
+```
 cd gerenciador-atualizacoes && ./gradlew installDist && cd ..
+```
 
+4. Iniciar os Dispositivos IoT:
 
-3. Iniciar os Dispositivos IoT (Mínimo de 3 contêineres)
+```
+docker compose up iot
+```
 
-Utilize o Docker Compose para subir 3 instâncias do dispositivo IoT na versão inicial v1.0:
+5. Iniciar o gerenciador de atualizações:
 
-VERSAO=v1.0 docker compose up -d --scale iot=3 iot
+```
+chmod +x dev-gerenciador.sh 
+./dev-gerenciador.sh
+```
 
-
-Para verificar se os contêineres estão rodando corretamente:
-
-docker compose ps
-
-
-4. Executar o Gerenciador de Atualizações (CLI Interativa)
-
-Como o gerenciador requer interação do usuário via linha de comando, inicie o contêiner no modo interativo (-it):
-
-docker compose run --rm -it gestor
-
-
-Ao iniciar, o gerenciador exibirá a CLI interativa para envio de comandos.
 
