@@ -37,7 +37,6 @@ public class ServidorDeAtualizacaoTCP implements Runnable {
         var endereco = clienteSocket.getInetAddress().getHostAddress();
         int porta = clienteSocket.getPort();
         IO.println(String.format("Cliente conectado: %s:%d", endereco, porta));
-        String novaVersaoDeFirmare = "";
 
         try (clienteSocket;
              // Estabelecendo os fluxos de entrada e saída
@@ -47,18 +46,18 @@ public class ServidorDeAtualizacaoTCP implements Runnable {
                      new OutputStreamWriter(clienteSocket.getOutputStream(), StandardCharsets.UTF_8))) {
             //Escreve a versão de firmware do dispositivo IOT
             writer.write(dispositivoIOT.getVersao());
-
-            //Lê a nova versão de firmware escrita pelo gestor
-            novaVersaoDeFirmare = reader.readLine();
-            //Atualiza a versão
-            dispositivoIOT.setVersao(novaVersaoDeFirmare);
-
-            //Encerra a conexão TCP
             writer.newLine();
             writer.flush();
-            writer.close();
-            reader.close();
-            clienteSocket.close();
+
+            //Lê a nova versão de firmware escrita pelo gestor
+            String novaVersaoDeFirmare = reader.readLine();
+            //Atualiza a versão
+            if (novaVersaoDeFirmare != null) {
+                dispositivoIOT.setVersao(novaVersaoDeFirmare);
+            }
+
+           // System.out.println("Consegui atualizar!");
+
 
         } catch (IOException e) {
             String msg;

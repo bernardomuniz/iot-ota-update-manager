@@ -27,8 +27,6 @@ public class App {
                     name("servidor-multicast").
                     start(dispositivoIOT).join();
 
-
-
         } catch (IllegalArgumentException e) {
             LOG.log(System.Logger.Level.ERROR, "Configuração inválida: {0}", e.getMessage());
         } catch (InterruptedException e) {

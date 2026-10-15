@@ -10,7 +10,7 @@ public class ClienteMulticast implements Runnable {
     private final int porta;
 
     private double version = 1.0;
-    private final Map<String, DispositivoIOTModelo> dispositivosAtivos = new ConcurrentHashMap<>();
+    private final HashMap<String, DispositivoIOTModelo> dispositivosAtivos = new HashMap<>();
 
     public ClienteMulticast(String enderecoIP, int porta) {
         this.enderecoIP = enderecoIP;
@@ -75,7 +75,7 @@ public class ClienteMulticast implements Runnable {
 
     public void listarDispositivosAtivos() {
         for(String key : dispositivosAtivos.keySet()) {
-            System.out.println("Dispositivo [" + key + ":" + dispositivosAtivos.get(key).getPorta() + "] -> Versão atual: v" + dispositivosAtivos.get(key).getVersao());
+            System.out.printf("Dispositivo [%s:%d] -> Versão atual: v%s\n", dispositivosAtivos.get(key).getIp(), dispositivosAtivos.get(key).getPorta(), dispositivosAtivos.get(key).getVersao());
         }
         System.out.println("Total dispositivos ativos: " + dispositivosAtivos.size());
     }

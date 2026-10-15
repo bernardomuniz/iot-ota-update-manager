@@ -33,7 +33,8 @@ public class ServidorMulticast implements Runnable {
 
             while (!Thread.currentThread().isInterrupted()) {
                 String dataHora = LocalDateTime.now().format(FORMATO);
-                String mensagemVersao = getVersao();
+
+                String mensagemVersao = String.format( "%.1f", Double.parseDouble(getVersao()));
                 byte[] buffer   = mensagemVersao.getBytes(StandardCharsets.UTF_8);
 
                 var pacote = new DatagramPacket(buffer, buffer.length, enderecoMulticast, porta);

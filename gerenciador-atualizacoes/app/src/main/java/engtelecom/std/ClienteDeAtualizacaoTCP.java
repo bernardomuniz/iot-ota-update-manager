@@ -13,7 +13,6 @@ public class ClienteDeAtualizacaoTCP {
     }
 
     public boolean realizarConexaoTCP(String enderecoServidor) {
-        String respostaServidor = "";
         double versaoDeFirmware = clienteMulticast.getVersion();
 
         try (
@@ -26,19 +25,18 @@ public class ClienteDeAtualizacaoTCP {
             System.out.println(String.format("[+] Conectando em [%s:%d]... Sucesso! Enviando a nova versão: v%.1f", enderecoServidor, porta, versaoDeFirmware));
 
             //Lendo a resposta do servidor da versão de firmware
-            respostaServidor = reader.readLine();
+            String respostaServidor = reader.readLine();
 
             //se a versão de firmware do iot for menor do que a versao do gestor, ele atualiza
             if (Double.parseDouble(respostaServidor) < versaoDeFirmware) {
-                writer.write(String.valueOf(versaoDeFirmware));
+                String versaoFormatada = String.format("%.1f", versaoDeFirmware);
+                writer.write(versaoFormatada);
+                writer.newLine();
+                writer.flush();
             }else{
                 //se a versão de firmware do iot for igual a versao do gestor, ele não faz nada e só comunica ao usuário
                 System.out.println(String.format("  -> Dispositivo [%s:%d] já está na última versão de atualização: v%.1f", enderecoServidor, porta, versaoDeFirmware));
             }
-
-            //fecha a conexão TCP
-            writer.newLine();
-            writer.flush();
 
             return true;
         } catch (Exception e) {
@@ -52,13 +50,11 @@ public class ClienteDeAtualizacaoTCP {
 
     public void realizarAtualizacao(){
         Map <String, DispositivoIOTModelo> listaDeClientesIOT = clienteMulticast.getDispositivosAtivos();
-        //Para cada dispositivo abre uma conexão TCP
 
+        //Para cada dispositivo abre uma conexão TCP
         for (String key : listaDeClientesIOT.keySet()) {
             String enderecoServidor = String.valueOf(listaDeClientesIOT.get(key).getIp());
-            if (realizarConexaoTCP(enderecoServidor)) {
-                System.out.println(String.format("  ->Dispositivo [%s:%d] atualizado com sucesso!", enderecoServidor, porta));
-            }
+            realizarConexaoTCP(enderecoServidor);
         }
 
     }
