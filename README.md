@@ -55,7 +55,7 @@ docker compose run gestor
 
 2. Iniciar os Dispositivos IoT:
 
-Como opção de escolha, é possível inicializar cada dispostivo IOT com uma versão de firmware diferente. Utilize o seguinte comando sempre que for inicializar um novo dispositivo IOT:
+Como opção de escolha, é possível inicializar cada contêiner com uma versão de firmware diferente. Utilize o seguinte comando sempre que for inicializar um novo dispositivo IOT:
 
 ```
 VERSAO=[versão-de-firmware] docker compose run iot

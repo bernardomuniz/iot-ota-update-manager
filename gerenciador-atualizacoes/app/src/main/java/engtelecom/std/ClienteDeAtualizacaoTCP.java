@@ -1,7 +1,5 @@
-//gestor-de-atualizações
 package engtelecom.std;
 import module java.base;
-import java.util.Map;
 
 public class ClienteDeAtualizacaoTCP {
 
