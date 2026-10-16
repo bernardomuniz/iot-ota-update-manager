@@ -151,15 +151,15 @@ Na tabela abaixo é listado os requisitos atendidos pelo projeto:
 
 | Requisito | Status |
 | --- | --- |
-| **O dispositivo IoT evia a cada 10 segundos uma mensagem UDP de multicast para o endereço 231.0.0.1:1290, contendo a versão do software que está executando.** | Atendido |
-| **O gerenciador de atualizações escuta o endereço UDP de multicast 231.0.0.1:1290 e processa as mensagens recebidas, atualizando a lista de dispositivos IoT ativos e suas versões de software.** | Atendido |
-| **O gerenciador de atualizações fornece uma interface de linha de comando (CLI) que permite o usuário interagir com o sistema.** | Atendido |
-| **O gerenciador de atualizações, no processo de atualização do software em um dispositivo IoT, conecta na porta 1234/TCP de cada dispositivo IoT ativo e atualiza aqueles que estão com uma versão inferior a atual. O dispositivo IoT ao ser atualizado substitui a versão antiga pela nova.** | Atendido |
-| **O gerenciador ao tentar se conectar a um dispositivo IoT para enviar a atualização e se verificar que ele está inativo, registra uma mensagem de erro no console, remove o dispositivo da lista de ativos e continua com a atualização para próximo dispositivo da lista.** | Atendido |
-| **Inicialização do contêiner IoT passando versão inicial do software como um argumento de linha de comando.** | Atendido |
-| **O gerenciador de atualizações deve sempre iniciar com a versão do software definida como v1.0 e ousuário pode incrementar essa versão através da interface CLI;** | Atendido |
-| **Montagem de um cenário de teste com pelo menos três dispositivos IoT e um gerenciador de atualizações.** | Atendido |
-| **Montagem de um arquivo ``README.md`` com o passo a passo da execução do projeto para reprodução do cenário de teste e registro de capturas de tela demonstrando o funcionamento do do sistema.** | Atendido |
+| O dispositivo IoT evia a cada 10 segundos uma mensagem UDP de multicast para o endereço 231.0.0.1:1290, contendo a versão do software que está executando. | Atendido |
+| O gerenciador de atualizações escuta o endereço UDP de multicast 231.0.0.1:1290 e processa as mensagens recebidas, atualizando a lista de dispositivos IoT ativos e suas versões de software. | Atendido |
+| O gerenciador de atualizações fornece uma interface de linha de comando (CLI) que permite o usuário interagir com o sistema. | Atendido |
+| O gerenciador de atualizações, no processo de atualização do software em um dispositivo IoT, conecta na porta 1234/TCP de cada dispositivo IoT ativo e atualiza aqueles que estão com uma versão inferior a atual. O dispositivo IoT ao ser atualizado substitui a versão antiga pela nova. | Atendido |
+| O gerenciador ao tentar se conectar a um dispositivo IoT para enviar a atualização e se verificar que ele está inativo, registra uma mensagem de erro no console, remove o dispositivo da lista de ativos e continua com a atualização para próximo dispositivo da lista. | Atendido |
+| Inicialização do contêiner IoT passando versão inicial do software como um argumento de linha de comando. | Atendido |
+| O gerenciador de atualizações deve sempre iniciar com a versão do software definida como v1.0 e ousuário pode incrementar essa versão através da interface CLI. | Atendido |
+| Montagem de um cenário de teste com pelo menos três dispositivos IoT e um gerenciador de atualizações. | Atendido |
+| Montagem de um arquivo ``README.md`` com o passo a passo da execução do projeto para reprodução do cenário de teste e registro de capturas de tela demonstrando o funcionamento do do sistema. | Atendido |
 
 </div>
 
