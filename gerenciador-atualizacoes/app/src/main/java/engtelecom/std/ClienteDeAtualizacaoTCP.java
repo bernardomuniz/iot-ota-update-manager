@@ -12,7 +12,7 @@ public class ClienteDeAtualizacaoTCP {
         this.clienteMulticast = clienteMulticast;
     }
 
-    public boolean realizarConexaoTCP(String enderecoServidor) {
+    public void realizarConexaoTCP(String enderecoServidor) {
         double versaoDeFirmware = clienteMulticast.getVersion();
 
         try (
@@ -22,34 +22,30 @@ public class ClienteDeAtualizacaoTCP {
                 var writer = new BufferedWriter(
                         new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8))) {
 
-            System.out.println(String.format("[+] Conectando em [%s:%d]... Sucesso! Enviando a nova versão: v%.1f", enderecoServidor, portaTCP, versaoDeFirmware));
+            System.out.println(String.format("[+] Conectando em [%s:%d]... Sucesso! Enviando a nova versão: v%.1f...", enderecoServidor, portaTCP, versaoDeFirmware));
 
             //Lendo a resposta do servidor da versão de firmware
             String respostaServidor = reader.readLine();
 
             if (respostaServidor != null) {
-                double versaoIot = Double.parseDouble(respostaServidor.trim());
+                //convertendo a resposta do servidor para double
+                double versaoIot = Double.parseDouble(respostaServidor);
                 //se a versão de firmware do iot for menor do que a versao do gestor, ele atualiza
                 if (versaoIot < versaoDeFirmware) {
                     String versaoFormatada = String.format("%.1f", versaoDeFirmware);
                     writer.write(versaoFormatada);
                     writer.newLine();
                     writer.flush();
+                    System.out.println(String.format("  -> Dispositivo [%s:%d] atualizado com sucesso para a versão: v%.1f!", enderecoServidor, portaTCP, versaoDeFirmware));
                 }else{
-                    //se a versão de firmware do iot for igual a versao do gestor, ele não faz nada e só comunica ao usuário
+                    //se a versão de firmware do iot for igual ou maior que a versao do gestor, ele não faz nada e só comunica ao usuário
                     System.out.println(String.format("  -> Dispositivo [%s:%d] já está em versão igual ou superior à do Gestor: v%.1f", enderecoServidor, portaTCP, versaoDeFirmware));
                 }
-
             }
-
-
-            return true;
         } catch (Exception e) {
             System.out.println(String.format("[!] Conectando em [%s:%d]... ERRO: %s", enderecoServidor, portaTCP, e.getMessage()));
             clienteMulticast.getDispositivosAtivos().remove(enderecoServidor);
             System.out.println(String.format("  -> Dispositivo IOT [%s:%d] removido da lista de aparelhos ativos...", enderecoServidor, portaTCP, versaoDeFirmware));
-
-            return false;
         }
     }
 

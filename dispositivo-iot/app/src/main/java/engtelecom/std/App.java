@@ -3,9 +3,6 @@
  */
 package engtelecom.std;
 
-import java.net.ServerSocket;
-import java.net.Socket;
-
 public class App {
 
     private static final System.Logger LOG = System.getLogger(App.class.getName());
@@ -15,7 +12,7 @@ public class App {
         int portaMulticast = 1290;
         int portaTCP = 1234;
 
-        //Servidor Multicast
+
         try {
             ServidorMulticast dispositivoIOT = ServidorMulticast.of(enderecoMulticast, portaMulticast);
 

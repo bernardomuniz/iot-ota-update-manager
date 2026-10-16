@@ -55,10 +55,6 @@ public class ServidorDeAtualizacaoTCP implements Runnable {
             if (novaVersaoDeFirmare != null) {
                 dispositivoIOT.setVersao(novaVersaoDeFirmare);
             }
-
-           // System.out.println("Consegui atualizar!");
-
-
         } catch (IOException e) {
             String msg;
             if (e instanceof SocketException se && se.getMessage().contains("Connection reset")) {
