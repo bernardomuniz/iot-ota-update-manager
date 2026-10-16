@@ -27,9 +27,9 @@ Siga o passo a passo listado a baixo para realizar a compilação do projeto:
 1. Compilar o projeto em Java e Docker:
 
 ```
-docker build /gerenciador-atualizacoes
+docker build gerenciador-atualizacoes/
 
-docker build /dispositivo-iot
+docker build dispositivo-iot/
 ```
 
 2. Compilar o Gerenciador de Atualizações:
@@ -144,6 +144,12 @@ Por fim, ao pressionar a opção `[4]`, o gerenciador é finalizado.
   <img src="images/imagem8.png" alt="Opção 4" width="800">
 </p>
 
+Para parar o serviço de todos os contêiners que ainda estão em execução na máquina, utilize o seguinte comando:
+
+```
+docker stop $(docker ps -q)
+```
+
 ## Implementações do sistema:
 Na tabela abaixo é listado os requisitos atendidos pelo projeto:
 
@@ -151,7 +157,7 @@ Na tabela abaixo é listado os requisitos atendidos pelo projeto:
 
 | Requisito | Status |
 | --- | --- |
-| O dispositivo IoT evia a cada 10 segundos uma mensagem UDP de multicast para o endereço 231.0.0.1:1290, contendo a versão do software que está executando. | Atendido |
+| O dispositivo IoT evia a cada 10 segundos uma mensagem UDP de multicast para o endereço 231.0.0.1:1290 contendo a versão do software que está executando. | Atendido |
 | O gerenciador de atualizações escuta o endereço UDP de multicast 231.0.0.1:1290 e processa as mensagens recebidas, atualizando a lista de dispositivos IoT ativos e suas versões de software. | Atendido |
 | O gerenciador de atualizações fornece uma interface de linha de comando (CLI) que permite o usuário interagir com o sistema. | Atendido |
 | O gerenciador de atualizações, no processo de atualização do software em um dispositivo IoT, conecta na porta 1234/TCP de cada dispositivo IoT ativo e atualiza aqueles que estão com uma versão inferior a atual. O dispositivo IoT ao ser atualizado substitui a versão antiga pela nova. | Atendido |
