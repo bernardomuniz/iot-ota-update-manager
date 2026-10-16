@@ -1,9 +1,7 @@
 # Lista de Exercícios 01 - Sistemas Distribuídos
 **Nome**: Bernardo Souza Muniz | Engenharia de Telecomunicações - IFSC São José
 
-**Disciplina:** Sistemas Distribuídos (STD29006)
-
-**Professor:** Emerson Ribeiro de Mello
+**Disciplina:** Sistemas Distribuídos (STD29006) | Emerson Ribeiro de Mello
 
 ## Sobre:
 Este repositório é dedicado para a resolução da lista de exercícios 1 da disciplina de Sistemas Distribuídos.
@@ -94,19 +92,19 @@ VERSAO=2.2 docker compose run iot
 Após inicializar o gestor de atualizações e os dispositivos IOT, é possível visualizar as mensagens em multicast anunciando a versão de firmware de cada contêiner IOT e interface CLI do gestor de atualizações:
 
 <p align="center">
-  <img src="/images/imagem1.png" alt="Menu inicial" width="800">
+  <img src="images/imagem1.png" alt="Menu inicial" width="800">
 </p>
 
 Selecionando a opção `[1]` é possível listar os IOTs que estão online na rede docker:
 
 <p align="center">
-  <img src="/images/imagem2.png" alt="Opção 1" width="800">
+  <img src="images/imagem2.png" alt="Opção 1" width="800">
 </p>
 
 Com a opção `[2]`, é possível incrementar a versão de firmware do gestor de atualizações. Neste caso foi atualizado até a versão 1.5:
 
 <p align="center">
-  <img src="/images/imagem3.png" alt="Opção 2" width="800">
+  <img src="images/imagem3.png" alt="Opção 2" width="800">
 </p>
 
 Para realizar uma atualização de firmware nos dispositivos IOT, basta selecionar a opção `[3]`:
@@ -119,31 +117,31 @@ Para realizar uma atualização de firmware nos dispositivos IOT, basta selecion
 Na imagem abaixo, é possível verificar que somente 2 dispositivos IOT atualizaram. O que estava com a versão 2.2 não foi alterado.
 
 <p align="center">
-  <img src="/images/imagem4.png" alt="Opção 3" width="800">
+  <img src="images/imagem4.png" alt="Opção 3" width="800">
 </p>
 
 Para simular um dispositivo IOT inativo, foi executado o comando `docker ps` e posteriormente parado a execução dele com `docker stop`.
 
 <p align="center">
-  <img src="/images/imagem5.png" alt="Vendo contêiners ativos" width="800">
+  <img src="images/imagem5.png" alt="Vendo contêiners ativos" width="800">
 </p>
 
 Ao tentar atualizar novamente os dispostivos IOT com uma versão 1.6, se o gestor não conseguir fechar a conexão TCP, remove o dispositivo da lista:
 
 <p align="center">
-  <img src="/images/imagem6.png" alt="Removendo dispositivo" width="800">
+  <img src="images/imagem6.png" alt="Removendo dispositivo" width="800">
 </p>
 
 Ao listar novamente os dispositivos ativos, é possível verificar que possui somente 2, pois o terceiro foi removido pelo Gerenciador de atualizações:
 
 <p align="center">
-  <img src="/images/imagem7.png" alt="Listando dispositivos ativos" width="800">
+  <img src="images/imagem7.png" alt="Listando dispositivos ativos" width="800">
 </p>
 
 Por fim, ao pressionar a opção `[4]`, o gerenciador é finalizado.
 
 <p align="center">
-  <img src="/images/imagem8.png" alt="Opção 4" width="800">
+  <img src="images/imagem8.png" alt="Opção 4" width="800">
 </p>
 
 ## Implementações do sistema:
