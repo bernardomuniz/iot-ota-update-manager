@@ -10,7 +10,7 @@ public class ClienteMulticast implements Runnable {
     private final int porta;
 
     private double version = 1.0;
-    private final HashMap<String, DispositivoIOTModelo> dispositivosAtivos = new HashMap<>();
+    private final Map<String, DispositivoIOTModelo> dispositivosAtivos = new ConcurrentHashMap<>();
 
     public ClienteMulticast(String enderecoIP, int porta) {
         this.enderecoIP = enderecoIP;
@@ -81,7 +81,8 @@ public class ClienteMulticast implements Runnable {
     }
 
     public void updateVersion(){
-        version += 0.1;
+        //ex: versao = 1.1 => 1.1+0.1 = 1.2 * 10 = 12/10 = 1.2
+        this.version = Math.round((this.version + 0.1) * 10.0) / 10.0;;
     }
 
     public double getVersion() {

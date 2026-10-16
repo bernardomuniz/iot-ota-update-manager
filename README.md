@@ -62,7 +62,6 @@ Como opção de escolha, é possível inicializar cada contêiner IOT com uma ve
 ```
 export VERSAO=[versão-de-firmware]; docker compose up iot
 
-
 # Ex.: inicializando um contêiner IOT com a versão 1.0
 export VERSAO=1.0; docker compose up iot
 ```
@@ -70,7 +69,7 @@ export VERSAO=1.0; docker compose up iot
 Caso queira inicializar todos os aparelhos com uma versão de firmware única, basta criar um arquivo `.env` na raíz do projeto e criar a variável `VERSAO`, atribuindo o valor de firmware desejado com uma casa decimal. Com isso, todos os contêiners IOT que forem inicializados utilizaram a versão de firmware que está configurada no arquivo ambiente. Utilize o seguinte comando:
 
 ```
-docker compose up iot
+docker compose run iot
 ```
 
 No diretório raiz do projeto existe um arquivo nomeado como `.env.example`. Nele, é dado um exemplo de como deve estar declarada a variável `VERSAO`.
@@ -85,11 +84,11 @@ docker compose run gestor
 
 2. Inicializando 3 contêiners IOT com versões diferentes:
 ```
-export VERSAO=1.0; docker compose up iot
+export VERSAO=1.0; docker compose run iot
 
-export VERSAO=1.4; docker compose up iot
+export VERSAO=1.4; docker compose run iot
 
-export VERSAO=2.1; docker compose up iot
+export VERSAO=2.1; docker compose run iot
 ```
 
 Após inicializar o gestor de atualizações e os dispositivos IOT, é possível visualizar as mensagens em multicast anunciando a versão de firmware de cada contêiner IOT e interface CLI do gestor de atualizações:

@@ -26,9 +26,6 @@ public class ServidorMulticast implements Runnable {
 
     @Override
     public void run() {
-        LOG.log(System.Logger.Level.INFO, "DispositivoIOT iniciado -> {0}:{1}",
-                enderecoMulticast.getHostAddress(), porta);
-
         try (var socket = new DatagramSocket()) {
 
             while (!Thread.currentThread().isInterrupted()) {

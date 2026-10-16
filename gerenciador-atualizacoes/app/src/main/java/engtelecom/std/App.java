@@ -11,12 +11,12 @@ public class App {
         String opcao = "";
 
       //Declarando Gestor Multicast
-        var config = switch (args.length) {
-            case 2 -> new String[]{args[0], args[1]};
-            default -> new String[]{"231.0.0.1", "1290"};
-        };
+//        var config = switch (args.length) {
+//            case 2 -> new String[]{args[0], args[1]};
+//            default -> new String[]{"231.0.0.1", "1290"};
+//        };
 
-        ClienteMulticast gestorMulticast = new ClienteMulticast(config[0], Integer.parseInt(config[1]));
+        ClienteMulticast gestorMulticast = new ClienteMulticast("231.0.0.1", 1290);
         Thread.ofVirtual().start(gestorMulticast);
 
         ClienteDeAtualizacaoTCP clienteDeAtualizacaoTCP = new ClienteDeAtualizacaoTCP(gestorMulticast);
