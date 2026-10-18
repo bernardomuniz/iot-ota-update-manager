@@ -12,15 +12,6 @@ Este repositório é dedicado para a resolução da lista de exercícios 1 da di
 
 **Gerenciador de Atualizações:** Monitora as mensagens multicast UDP para manter uma lista de dispositivos ativos. Fornece uma Interface de Linha de Comando (CLI) para interagir com o usuário, permitindo listar dispositivos, incrementar versões e disparar atualizações via TCP.
 
-## Vamos começar: 
-
-Para clonar o repositório para sua máquina local usando o Git, basta executar o seguinte comando em seu terminal:
-
-```
-git clone https://github.com/bernardomuniz/Lista1-STD
-cd Lista1-STD
-```
-
 ## Compilação do projeto:
 Siga o passo a passo listado a baixo para realizar a compilação do projeto:
 

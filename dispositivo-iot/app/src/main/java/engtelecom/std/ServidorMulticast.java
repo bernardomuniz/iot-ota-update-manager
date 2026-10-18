@@ -36,9 +36,9 @@ public class ServidorMulticast implements Runnable {
 
                 var pacote = new DatagramPacket(buffer, buffer.length, enderecoMulticast, porta);
                 socket.send(pacote);
-
+                //Anuncio da versão de firmware
                 System.out.println(">>> [" + dataHora + "] Anunciando firmware: " + mensagemVersao);
-
+                // intervalo de encaminhamento das mensagens
                 Thread.sleep(INTERVALO);
             }
 
