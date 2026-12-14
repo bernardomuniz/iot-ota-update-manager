@@ -14,24 +14,9 @@ Each device **announces itself on a UDP multicast group**. The update manager li
 
 ## Architecture
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant D as IoT device (container)
-    participant M as Update manager (CLI)
-    loop every 10 s
-        D-)M: UDP multicast 231.0.0.1:1290: "1.2" (current version)
-        Note right of M: inventory: IP → version
-    end
-    M->>D: TCP connect to port 1234 (option [3] in the CLI)
-    D->>M: current version
-    alt device is outdated
-        M->>D: new version
-        Note left of D: device now announces the new version
-    else device is up to date or newer
-        M--xD: connection closed, nothing sent
-    end
-```
+<p align="center"><img src="docs/architecture.png" alt="Sequence diagram: multicast discovery and TCP update" width="700"></p>
+
+<sub>Diagram source: <a href="docs/architecture.mmd"><code>docs/architecture.mmd</code></a> (Mermaid)</sub>
 
 | Component | Role | Networking |
 |---|---|---|
