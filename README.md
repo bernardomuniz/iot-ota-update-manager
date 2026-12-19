@@ -1,11 +1,5 @@
 # IoT OTA Update Manager
 
-![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![UDP Multicast](https://img.shields.io/badge/UDP-Multicast-blue)
-![TCP](https://img.shields.io/badge/TCP-Sockets-blue)
-
-
 A simplified **over-the-air (OTA) firmware update system** for IoT devices, built with plain Java sockets and run as Docker containers.
 
 Each device **announces itself on a UDP multicast group**. The update manager listens to that group to keep a live inventory of devices and their firmware versions, then **pushes new versions over TCP** to any device that is behind. The same pattern (multicast discovery plus unicast delivery) is used by real device-management protocols.
