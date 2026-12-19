@@ -74,7 +74,3 @@ Three devices running versions 1.1, 1.2 and 2.2. The manager is bumped to **v1.5
 | Initial device version passed on container start | Done |
 | Manager starts at v1.0 and the version can be bumped from the CLI | Done |
 | Test scenario with at least three devices and one manager | Done |
-
----
-
-Bernardo Muniz · Telecommunications Engineering student · IFSC São José, Brazil
