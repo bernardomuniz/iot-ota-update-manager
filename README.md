@@ -4,8 +4,6 @@ A simplified **over-the-air (OTA) firmware update system** for IoT devices, buil
 
 Each device **announces itself on a UDP multicast group**. The update manager listens to that group to keep a live inventory of devices and their firmware versions, then **pushes new versions over TCP** to any device that is behind. The same pattern (multicast discovery plus unicast delivery) is used by real device-management protocols.
 
-*Assignment 1 of the Distributed Systems course (STD29006), Telecommunications Engineering, IFSC São José.*
-
 ## Architecture
 
 <p align="center"><img src="docs/architecture.png" alt="Sequence diagram: multicast discovery and TCP update" width="700"></p>
